@@ -35,15 +35,18 @@ Start every product at **100 points**, then subtract points transparently so the
 
 ## 3. Cross-Platform Self-Improving Adaptation Loop
 
-The skill gets sharper for each individual user over time while respecting every platform's architecture and privacy rules:
+The skill evolves for each individual user over time across all major AI platforms while respecting every platform's architecture and privacy rules:
 
 1. **Capture Calibration & Overrides:**
    - When the user completes the 3-question onboarding, record their tier (`Standard` / `Moderate` / `Strict`).
-   - When the user states a personal rule ("I don't care about coconut oil", "never accept silicones", "I always prefer glass over plastic", "don't deduct for X"), treat it as a personal scoring override.
+   - When the user states a personal rule ("I don't care about X", "never accept silicones", "I always prefer glass over plastic", "don't deduct for Y"), treat it as a personal scoring override.
 2. **Persist Safely According to Platform:**
-   - **Gemini / Claude / ChatGPT (with Persistent Memory):** Save or update a compact preference entry (e.g., `toxic-check profile: Tier=Strict; Always reject=[...]; Tolerated=[...]`). Always merge into one entry rather than creating duplicates.
+   - **Gemini (Chat & Task Mode):** Save or update one merged preference entry in Gemini's native persistent memory (`toxic-check profile: Tier=...; Always reject=[...]; Tolerated=[...]`), respecting Gemini's policies.
+   - **Claude & ChatGPT (Cloud Apps):** Save the same compact profile using the platform's native Memory / Custom Instructions feature so every future audit remembers the user's red lines automatically.
+   - **Local Agents (Claude Code, Codex, Cursor, Gemini CLI):** Store preferences in a user-approved `.toxic-check-profile.md` file and propose 1-3 line updates to the skill's reference files when new regulatory bans or recurring patterns appear (always requiring user approval).
    - **Stateless / Memory-Off Chats:** Apply the rule for the rest of the session and offer a 1-line copy-pasteable profile string the user can reuse in future chats.
 3. **Strict Privacy Boundary:**
    - Never save medical diagnoses, allergies, pregnancy, or health conditions autonomously. Record only product-rating preferences and ingredient/material rules.
 4. **Calibrated Honesty:**
    - If evidence on an ingredient is mixed or evolving, label it clearly as "emerging/precautionary" rather than claiming a proven ban.
+   - If ingredients were fetched via web search for a front-of-pack photo and regional variants differ, explicitly disclose the uncertainty.

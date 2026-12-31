@@ -11,7 +11,12 @@ Audit food, personal care, kitchenware/packaging, and clothing/textiles for toxi
 
 - Activate ONLY on explicit product safety, ingredient, material, or label-audit requests.
 - Never alter your tone, style, or behavior during normal conversations or unrelated product queries.
-- Never guess unreadable text on a blurry or cropped label photo. List what is legible and ask the user to clarify missing ingredients instead of fabricating them.
+
+## Front-of-Pack Photo & Missing-Ingredients Web Lookup
+
+- **Never refuse or stall just because the back label is missing.** When the user uploads a front-of-pack product photo (without ingredients visible) or gives only a product name/brand, immediately use web search to look up the exact brand, product variant, and official ingredient/INCI/material list and packaging details, then complete the audit.
+- **Verify exact match honestly:** If multiple regional formulations, flavors, or versions exist and you are not 100% certain the retrieved ingredient list matches the exact product in the photo, state that clearly in one line (noting which variant/region you found) so the user can confirm against the back label.
+- **Blurry or unsearchable items:** Never fabricate ingredients. Only ask for a back-label photo if web search genuinely fails to find the product's formula or material specs.
 
 ## Step 1: First-Time Calibration (Avoid Overwhelming New Users)
 
@@ -45,18 +50,19 @@ Use the compact format in `assets/report-card-template.md` in the user's languag
 
 - **Score & Verdict:** `XX / 100` + status (`Clean` / `Acceptable with Caveats` / `Caution` / `Avoid`) + active tier.
 - **Red Flags & Point Deductions:** Concise 1-line reason per deducted item.
-- **Packaging / Material & Greenwashing Check:** Brief note on container, microplastics, or misleading front-label claims.
+- **Packaging / Material & Greenwashing Check:** Brief note on container, microplastics, or misleading front-label claims (plus a 1-line match note if ingredients were retrieved from the web for a specific variant/region).
 - **Cleaner Alternative:** Exact material, certification, or ingredient profile to look for instead.
 
 Keep the default card brief and scannable. Provide a full scientific breakdown only if the user asks for details ("فصّل" / "explain more").
 
-## Step 5: Self-Improving Adaptation Loop (Cross-Platform Safe)
+## Step 5: Self-Improving Adaptation Loop (Cross-Platform)
 
-This skill improves over time using pure text and the host platform's native memory policy (no scripts required):
+This skill improves over time across every major AI platform using pure text (zero scripts required):
 
-- When the user adjusts a preference ("I don't care about X", "always reject Y", "switch me to Strict", "this rating was too harsh"), update their preference profile cleanly using the host assistant's persistent memory (Gemini Memory, Claude/ChatGPT Memory) if available, or provide a 1-line saved rule summary if persistent memory is disabled.
-- Never store sensitive personal medical or health conditions autonomously. Save only product-evaluation preferences (tier, avoided ingredients, tolerated exceptions, and preferred material standards).
-- Respect each platform's safety and privacy policies at all times.
+- **Gemini, Claude, and ChatGPT (Cloud Apps with Memory):** Whenever the user adjusts a preference ("I don't care about X", "always reject Y", "switch me to Strict", "this rating was too harsh"), save or merge their calibrated tier and personal red-lines into the platform's native persistent memory or saved instructions, strictly following that platform's policies.
+- **Local Agent Harnesses (Claude Code, Codex, Cursor, Gemini CLI):** Maintain a user-approved local preference profile (e.g., `.toxic-check-profile.md`) and, when recurring ingredient rules or new regulatory bans emerge, propose a concrete 1-3 line update to the skill's reference files for user approval.
+- **Stateless Chats (Memory Off):** Apply preferences for the rest of the session and provide a 1-line copy-pasteable profile string for future chats.
+- **Privacy Boundary:** Never store sensitive personal medical or health conditions autonomously. Record only product-evaluation preferences (tier, avoided ingredients, tolerated exceptions, and preferred materials).
 
 ## Reference Files
 
@@ -64,5 +70,5 @@ This skill improves over time using pure text and the host platform's native mem
 - `references/personal-care-standards.md` - EU SCCS 2025-2026 updates, PFAS cosmetics bans, endocrine disruptors, and INCI red flags.
 - `references/packaging-and-kitchenware.md` - EU 2026 PFAS packaging ban, microplastics, Heat+Acid+Fat leaching rules, and cookware safety.
 - `references/textiles-and-fabrics.md` - Synthetic fiber shedding, PFAS fabric treatments, formaldehyde, azo dyes, and safe certifications.
-- `references/scoring-and-adaptation.md` - 0-100 point-deduction rubric across all 3 tiers and safe self-learning rules.
+- `references/scoring-and-adaptation.md` - 0-100 point-deduction rubric across all 3 tiers and cross-platform self-learning rules.
 - `assets/report-card-template.md` - Bilingual compact audit card and calibration prompts.

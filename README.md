@@ -1,6 +1,6 @@
 # toxic-check
 
-**A 100% pure-text, cross-platform non-toxic product, ingredient, packaging, and fabric safety auditor (`Agent Skill`) with a transparent 0-100 score, 3 calibrated strictness tiers, and self-improving user adaptation.**
+**A 100% pure-text, cross-platform non-toxic product, ingredient, packaging, and fabric safety auditor (`Agent Skill`) with a transparent 0-100 score, 3 calibrated strictness tiers, automatic web lookup for front-of-pack photos, and self-improving user adaptation.**
 
 Works seamlessly in **Gemini (Chat & Task modes)**, **Claude**, **ChatGPT**, **Codex**, and any `SKILL.md`-compatible AI assistant — zero executable scripts, zero interference with normal conversations.
 
@@ -13,9 +13,10 @@ Works seamlessly in **Gemini (Chat & Task modes)**, **Claude**, **ChatGPT**, **C
   2. **Personal Care & Household Cleaners:** EU Cosmetics Regulation, SCCS 2025-2026 opinions, France Jan 2026 PFAS cosmetics ban, Triclosan/4-MBC withdrawal, CMR 1A/1B, endocrine disruptors, undisclosed `Parfum`, harsh sulfates, and microplastics.
   3. **Packaging, Cookware & Kitchenware:** EU Aug 2026 PFAS food-packaging ban, EFSA PFAS limits, IARC Group 1 PFOA, Heat + Acid + Fat leaching rule, BPA/BPS/phthalates, and inert alternatives.
   4. **Clothing, Textiles & Home Fabrics:** Polyester/nylon microfiber shedding, PFAS stain/water-repellent finishes (France 2026 ban), formaldehyde wrinkle-free resins, azo dyes, plastisol phthalate prints, and OEKO-TEX Standard 100 / GOTS benchmarks.
+- **Automatic Web Lookup for Front-of-Pack Photos:** Upload just the front of a product (no back label needed) and the assistant searches the web for the exact ingredient/material list instead of refusing — while transparently flagging if regional formulations may vary.
 - **Friendly 3-Question First-Time Calibration:** Never overwhelms new users with a brutal score on day one. Calibrates to **Standard**, **Moderate**, or **Strict** (with an instant "rate it now" fast-track).
-- **Transparent 0-100 Scoring:** Every deduction is explained line by line (`-XX pts` + reason), paired with a **Greenwashing Check** comparing front-of-pack claims against the actual ingredient/material list.
-- **Self-Improving Adaptation (Cross-Platform Safe):** Learns your personal red lines and tolerances over time using your assistant's native memory policy (Gemini Memory, Claude/ChatGPT Memory, or portable profile snippets) without storing sensitive medical data.
+- **Transparent 0-100 Scoring & Greenwashing Check:** Every deduction is explained line by line (`-XX pts` + reason), comparing front-of-pack claims against the actual ingredient/material list.
+- **Cross-Platform Self-Improving Adaptation:** Learns your personal red lines and tolerances over time across Gemini, Claude, ChatGPT (via native Memory), and local agents (Claude Code, Codex, Cursor, Gemini CLI) without storing sensitive medical data.
 - **Strict Non-Interference:** Never changes your assistant's style in general chat or triggers on unrelated topics.
 
 ## Repository Structure
@@ -28,7 +29,7 @@ toxic-check/
 ├── LICENSE
 └── skills/
     └── toxic-check/                             # 100% Pure-Markdown Skill (Gemini Chat + Task safe)
-        ├── SKILL.md                             # Core workflow, strict triggers & calibration flow
+        ├── SKILL.md                             # Core workflow, strict triggers, web lookup & calibration
         ├── references/
         │   ├── food-and-upf-standards.md        # Category 1: Food, snacks, NOVA 1-4 & 2025-2026 bans
         │   ├── personal-care-standards.md       # Category 2: Cosmetics, cleaners & SCCS 2025-2026
@@ -54,7 +55,7 @@ npx skills add fadalexander09-lang/toxic-check --skill toxic-check
 
 ## Example Usage
 
-Upload a photo of any ingredient label, shampoo back label, food package, or clothing tag (in English, Arabic, Turkish, or any language) and ask:
+Upload a photo of any product front, ingredient label, shampoo bottle, food package, or clothing tag (in English, Arabic, Turkish, or any language) and ask:
 
 > "Check this product with toxic-check"
 > "قيّم هذا المنتج"
